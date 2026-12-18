@@ -49,6 +49,7 @@ const menuItems = [
   { name: '服務項目', link: '/service' },
   { name: '合作流程', link: '/process' },
   { name: '文章列表', link: '/blog' },
+  { name: '小工具', link: '/tools' },
   { name: '商店', link: '/products' },
   { name: '聯絡資訊', link: '/contact' },
 ]
