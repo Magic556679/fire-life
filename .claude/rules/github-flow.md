@@ -2,8 +2,24 @@
 
 ### Branch Strategy
 
-- 主分支：`master`
-- 功能分支從 `master` 切出，完成後透過 Pull Request 合併回 `master`
+- 主分支：`main`
+- 功能分支從 `main` 切出，完成後透過 Pull Request 合併回 `main`
+
+---
+
+### Pull Request 規則
+
+- **每次 commit 都必須開 PR**，不得直接 push 到 `main`
+- PR 建立後，必須指定 **GitHub Copilot** 進行 review
+- gh CLI 不支援直接指定 Copilot，需在 GitHub 網頁 PR 頁面 → Reviewers → 搜尋並選擇 `Copilot`
+
+```bash
+gh pr create
+# 建立後至 GitHub UI 手動指派 Copilot reviewer
+```
+
+- PR 標題格式與 commit message 一致（`type: subject`）
+- PR 必須通過 Copilot review 後才可合併
 
 ---
 
