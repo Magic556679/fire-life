@@ -20,7 +20,7 @@
           :color="selectedCategory === category.id ? 'primary' : 'neutral'"
           :variant="selectedCategory === category.id ? 'solid' : 'outline'"
           :aria-pressed="selectedCategory === category.id"
-          @click="selectedCategory = category.id"
+          @click="selectCategory(category.id)"
         >
           {{ category.label }}
         </UButton>
@@ -92,15 +92,30 @@
               >
                 {{ tool.icon }}
               </span>
-              <span class="bg-gray-100 px-2.5 py-1 text-xs text-gray-600">
+              <span
+                v-if="!tool.to"
+                class="bg-gray-100 px-2.5 py-1 text-xs text-gray-600"
+              >
                 即將推出
               </span>
             </div>
             <h3 class="text-lg font-bold">{{ tool.title }}</h3>
             <p class="leading-relaxed text-gray-700">{{ tool.desc }}</p>
-            <span class="mt-auto text-sm text-gray-600">
-              {{ categoryLabel[tool.category] }}
-            </span>
+            <div class="mt-auto flex items-center justify-between gap-3">
+              <span class="text-sm text-gray-600">
+                {{ categoryLabel[tool.category] }}
+              </span>
+              <UButton
+                v-if="tool.to"
+                :to="tool.to"
+                variant="link"
+                color="neutral"
+                trailing-icon="i-lucide-arrow-right"
+                class="px-0 font-bold"
+              >
+                開始試算
+              </UButton>
+            </div>
           </article>
         </div>
       </section>
@@ -131,6 +146,7 @@ interface Tool {
   title: string
   desc: string
   category: ToolCategory
+  to?: string
 }
 
 useHead({
@@ -184,6 +200,7 @@ const tools: Tool[] = [
     title: '儲蓄率計算機',
     desc: '算出你的儲蓄率，以及它讓退休提早幾年。',
     category: 'fire',
+    to: '/tools/saving-rate',
   },
   {
     icon: '複',
@@ -218,6 +235,10 @@ const exampleRows = [
 ]
 
 const selectedCategory = ref<CategoryFilter>('all')
+
+const selectCategory = (id: CategoryFilter) => {
+  selectedCategory.value = id
+}
 
 const showFeatured = computed(() =>
   ['all', 'fire'].includes(selectedCategory.value),
